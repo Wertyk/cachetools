@@ -521,10 +521,10 @@ class _TimedCache(Cache):
 
             return _TimedCache._Timer(copy.deepcopy(self.__timer, memo))
 
-        def __reduce__(self):
+        def __reduce__(self) -> tuple[Any, tuple[Any, ...]]:
             return _TimedCache._Timer, (self.__timer,)
 
-        def __getattr__(self, name):
+        def __getattr__(self, name: str) -> Any:
             return getattr(self.__timer, name)
 
     def __init__(self, maxsize, timer, getsizeof=None):
