@@ -585,14 +585,14 @@ class TTLCache(_TimedCache):
     class _Link:
         __slots__ = ("expires", "key", "next", "prev")
 
-        def __init__(self, key=None, expires=None):
+        def __init__(self, key: Any = None, expires: Any = None) -> None:
             self.key = key
             self.expires = expires
 
-        def __reduce__(self):
+        def __reduce__(self) -> tuple[type[TTLCache._Link], tuple[Any, Any]]:
             return TTLCache._Link, (self.key, self.expires)
 
-        def unlink(self):
+        def unlink(self) -> None:
             next = self.next
             prev = self.prev
             prev.next = next
