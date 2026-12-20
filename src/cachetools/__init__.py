@@ -267,19 +267,23 @@ class LFUCache(Cache):
             prev.next = next
             next.prev = prev
 
-    def __init__(self, maxsize, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        getsizeof: collections.abc.Callable[[Any], float] | None = None,
+    ) -> None:
         Cache.__init__(self, maxsize, getsizeof)
         self.__root = root = LFUCache._Link(0)  # sentinel
         root.prev = root.next = root
-        self.__links = {}
+        self.__links: dict[Any, LFUCache._Link] = {}
 
-    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+    def __getitem__(self, key: Any, cache_getitem=Cache.__getitem__) -> Any:
         value = cache_getitem(self, key)
         if key in self.__links:  # __missing__ may not store the item
             self.__touch(key)
         return value
 
-    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+    def __setitem__(self, key: Any, value: Any, cache_setitem=Cache.__setitem__) -> None:
         cache_setitem(self, key, value)
         if key in self.__links:
             self.__touch(key)
