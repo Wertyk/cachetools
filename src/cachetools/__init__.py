@@ -423,7 +423,7 @@ class LRUCache(Cache):
             del self[key]
             return (key, value)
 
-    def clear(self):
+    def clear(self) -> None:
         Cache.clear(self)
         self.__order.clear()
 
