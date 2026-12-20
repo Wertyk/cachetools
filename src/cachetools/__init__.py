@@ -454,13 +454,15 @@ class RRCache(Cache):
         """The `choice` function used by the cache."""
         return self.__choice
 
-    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+    def __setitem__(
+        self, key: _KT, value: _V, cache_setitem=Cache.__setitem__
+    ) -> None:
         cache_setitem(self, key, value)
         if key not in self.__index:
             self.__index[key] = len(self.__keys)
             self.__keys.append(key)
 
-    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem__(self, key: _KT, cache_delitem=Cache.__delitem__) -> None:
         cache_delitem(self, key)
         index = self.__index.pop(key)
         if index != len(self.__keys) - 1:
@@ -469,7 +471,7 @@ class RRCache(Cache):
             self.__index[last] = index
         self.__keys.pop()
 
-    def popitem(self):
+    def popitem(self) -> tuple[_KT, _V]:
         """Remove and return a random `(key, value)` pair."""
         keys = self.__keys
         if not keys:
