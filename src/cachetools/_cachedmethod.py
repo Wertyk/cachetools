@@ -105,19 +105,45 @@ class _LockedWrapper(_WrapperBase, _LockedMixin):
 
 
 class _ConditionWrapper(_WrapperBase, _ConditionMixin):
-    def __init__(self, obj, descriptor, method, cache, key, lock, cond):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        lock: Callable[[Any], ContextManager[Any]],
+        cond: Callable[[Any], ContextManager[Any]],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key, lock, cond)
         _ConditionMixin.__init__(self, types.MethodType(method, obj))
 
 
 class _InfoWrapper(_WrapperBase, _InfoMixin):
-    def __init__(self, obj, descriptor, method, cache, key, info):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key)
         _InfoMixin.__init__(self, types.MethodType(method, obj), info)
 
 
 class _LockedInfoWrapper(_WrapperBase, _LockedInfoMixin):
-    def __init__(self, obj, descriptor, method, cache, key, lock, info):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        lock: Callable[[Any], ContextManager[Any]],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key, lock)
         _LockedInfoMixin.__init__(self, types.MethodType(method, obj), info)
 
