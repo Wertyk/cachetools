@@ -188,7 +188,7 @@ class Cache(collections.abc.MutableMapping):
         return self.__maxsize
 
     @property
-    def currsize(self):
+    def currsize(self) -> float:
         """The current size of the cache."""
         return self.__currsize
 
