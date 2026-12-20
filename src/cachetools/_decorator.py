@@ -187,7 +187,7 @@ class _LockedInfoMixin:
             self.cache.clear()
             self.__hits = self.__misses = 0
 
-    def cache_info(self):
+    def cache_info(self: _LockedInfoMixin) -> Any:
         with self.cache_lock:
             return self.__info(self.cache, self.__hits, self.__misses)
 
