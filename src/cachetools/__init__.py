@@ -222,12 +222,12 @@ class FIFOCache(Cache):
         cache_delitem(self, key)
         del self.__order[key]
 
-    def __copy__(self):
+    def __copy__(self) -> FIFOCache:
         copy = super().__copy__()
         copy.__order = self.__order.copy()
         return copy
 
-    def popitem(self):
+    def popitem(self) -> tuple[_KT, _V]:
         """Remove and return the `(key, value)` pair first inserted."""
         try:
             key = next(iter(self.__order))
@@ -238,7 +238,7 @@ class FIFOCache(Cache):
             del self[key]
             return (key, value)
 
-    def clear(self):
+    def clear(self) -> None:
         Cache.clear(self)
         self.__order.clear()
 
