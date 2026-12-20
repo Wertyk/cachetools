@@ -1,5 +1,7 @@
 """Extensible memoizing collections and decorators."""
 
+from __future__ import annotations
+
 __all__ = (
     "Cache",
     "CacheInfo",
@@ -22,7 +24,12 @@ import heapq
 import random
 import time
 
+from typing import TypeVar
+
 from . import keys
+
+_KT = TypeVar("_KT")
+_VT = TypeVar("_VT")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -57,7 +64,7 @@ class Cache(collections.abc.MutableMapping):
         except KeyError:
             return self.__missing__(key)
 
-    def __setitem__(self, key, value):
+    def __setitem__(self, key: _KT, value: _VT) -> None:
         data = self.__data
         size = self.__size
         maxsize = self.__maxsize
@@ -91,7 +98,7 @@ class Cache(collections.abc.MutableMapping):
             size[key] = itemsize
             self.__currsize += diffsize
 
-    def __delitem__(self, key):
+    def __delitem__(self, key: _KT) -> None:
         size = self.__size
         if size is None:
             del self.__data[key]
@@ -101,7 +108,7 @@ class Cache(collections.abc.MutableMapping):
             del self.__data[key]
             self.__currsize -= itemsize
 
-    def __contains__(self, key):
+    def __contains__(self, key: object) -> bool:
         return key in self.__data
 
     def __missing__(self, key):
