@@ -399,16 +399,16 @@ class LRUCache(Cache):
         else:
             order[key] = None
 
-    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem__(self, key: _KT, cache_delitem=Cache.__delitem__) -> None:
         cache_delitem(self, key)
         del self.__order[key]
 
-    def __copy__(self):
+    def __copy__(self) -> LRUCache:
         copy = super().__copy__()
         copy.__order = self.__order.copy()
         return copy
 
-    def popitem(self):
+    def popitem(self) -> tuple[_KT, _V]:
         """Remove and return the `(key, value)` pair least recently used."""
         try:
             key = next(iter(self.__order))
