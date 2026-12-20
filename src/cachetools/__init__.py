@@ -28,6 +28,9 @@ from typing import Any, TypeVar
 from . import keys
 
 _V = TypeVar("_V")
+_KT = TypeVar("_KT")
+_T = TypeVar("_T")
+_C = TypeVar("_C", bound="Cache")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -126,7 +129,7 @@ class Cache(collections.abc.MutableMapping):
     # cache's own data.  Subclasses providing additional attributes
     # that must not be shared should implement their own __copy__.
 
-    def __copy__(self):
+    def __copy__(self: _C) -> _C:
         cls = type(self)
         copy = cls.__new__(cls)
         copy.__dict__.update(self.__dict__)
@@ -141,13 +144,13 @@ class Cache(collections.abc.MutableMapping):
     # implemented for a Cache subclass, so we have to roll our own,
     # somewhat less elegant versions.
 
-    def get(self, key, default=None):
+    def get(self, key: _KT, default: _T | None = None) -> _V | _T | None:
         if key in self:
             return self[key]
         else:
             return default
 
-    def pop(self, key, default=__marker):
+    def pop(self, key: _KT, default: _T | object = __marker) -> _V | _T | object:
         if key in self:
             value = self[key]
             del self[key]
