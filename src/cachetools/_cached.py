@@ -53,13 +53,13 @@ class _WrapperBase:
     def __copy__(self) -> _WrapperBase:
         return self
 
-    def __deepcopy__(self, memo):
+    def __deepcopy__(self, memo: Any) -> _WrapperBase:
         return self
 
-    def __reduce__(self):
+    def __reduce__(self) -> str:
         return self.__qualname__
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"<cached {self.__wrapped__!r}>"
 
 
