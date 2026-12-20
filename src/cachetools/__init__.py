@@ -369,11 +369,19 @@ class LFUCache(Cache):
 class LRUCache(Cache):
     """Least Recently Used (LRU) cache implementation."""
 
-    def __init__(self, maxsize, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        getsizeof: collections.abc.Callable[[_V], float] | None = None,
+    ) -> None:
         Cache.__init__(self, maxsize, getsizeof)
-        self.__order = collections.OrderedDict()
+        self.__order: collections.OrderedDict[Any, None] = collections.OrderedDict()
 
-    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+    def __getitem__(
+        self,
+        key: _KT,
+        cache_getitem: collections.abc.Callable[..., _V] = Cache.__getitem__,
+    ) -> _V:
         value = cache_getitem(self, key)
         try:
             self.__order.move_to_end(key)
@@ -381,7 +389,9 @@ class LRUCache(Cache):
             pass
         return value
 
-    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+    def __setitem__(
+        self, key: _KT, value: _V, cache_setitem=Cache.__setitem__
+    ) -> None:
         cache_setitem(self, key, value)
         order = self.__order
         if key in order:
