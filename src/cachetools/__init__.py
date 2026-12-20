@@ -116,13 +116,13 @@ class Cache(collections.abc.MutableMapping):
     def __contains__(self, key):
         return key in self.__data
 
-    def __missing__(self, key):
+    def __missing__(self, key: Any) -> Any:
         raise KeyError(key)
 
-    def __iter__(self):
+    def __iter__(self) -> collections.abc.Iterator[Any]:
         return iter(self.__data)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.__data)
 
     # Instance attributes are shared with the copy, except for the
