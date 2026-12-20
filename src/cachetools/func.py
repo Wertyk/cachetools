@@ -1,25 +1,33 @@
 """`functools.lru_cache` compatible memoizing function decorators."""
 
+from __future__ import annotations
+
 __all__ = ("fifo_cache", "lfu_cache", "lru_cache", "rr_cache", "ttl_cache")
 
 import math
 import random
 import time
+from collections.abc import Callable, MutableMapping
 from threading import Condition, RLock
+from typing import Any
 
 from . import FIFOCache, LFUCache, LRUCache, RRCache, TTLCache, cached, keys
 
 
 class _UnboundTTLCache(TTLCache):
-    def __init__(self, ttl, timer):
+    def __init__(self, ttl: Any, timer: Callable[[], Any]) -> None:
         TTLCache.__init__(self, math.inf, ttl, timer)
 
     @property
-    def maxsize(self):  # type: ignore
+    def maxsize(self) -> None:  # type: ignore
         return None
 
 
-def _cache(cache, maxsize, typed):
+def _cache(
+    cache: MutableMapping[Any, Any],
+    maxsize: int | None,
+    typed: bool,
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     def decorator(func):
         # Like functools.lru_cache, this has to be thread-safe.  Using
         # a condition variable also prevents cache stampedes.  Passing
