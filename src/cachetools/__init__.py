@@ -541,19 +541,19 @@ class _TimedCache(Cache):
             self.expire(time)
             return cache_repr(self)
 
-    def __len__(self, cache_len=Cache.__len__):
+    def __len__(self, cache_len=Cache.__len__) -> int:
         with self.__timer as time:
             self.expire(time)
             return cache_len(self)
 
     @property
-    def currsize(self):
+    def currsize(self) -> float:
         with self.__timer as time:
             self.expire(time)
             return super().currsize
 
     @property
-    def timer(self):
+    def timer(self) -> _TimedCache._Timer:
         """The timer function used by the cache."""
         return self.__timer
 
