@@ -160,7 +160,7 @@ class Cache(collections.abc.MutableMapping):
             value = default
         return value
 
-    def setdefault(self, key, default=None):
+    def setdefault(self, key: _KT, default: _T | None = None) -> _V | _T | None:
         if key in self:
             value = self[key]
         else:
@@ -173,7 +173,7 @@ class Cache(collections.abc.MutableMapping):
     # becomes a significant performance bottleneck, so we provide an
     # optimized version for each Cache subclass.
 
-    def clear(self):
+    def clear(self) -> None:
         size = self.__size
         if size is not None:
             size.clear()
@@ -181,7 +181,7 @@ class Cache(collections.abc.MutableMapping):
         self.__currsize = 0
 
     @property
-    def maxsize(self):
+    def maxsize(self) -> float:
         """The maximum size of the cache."""
         return self.__maxsize
 
