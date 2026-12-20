@@ -6,16 +6,23 @@ valid combinations of parameters lock, condition and info.
 
 """
 
+from __future__ import annotations
+
 # pyright: reportAttributeAccessIssue=false
 
 __all__ = ()
 
+from collections.abc import Callable
+from typing import Any, TypeVar
+
+_R = TypeVar("_R")
+
 
 class _BasicMixin:
-    def __init__(self, func):
+    def __init__(self, func: Callable[..., _R]) -> None:
         self.__func = func
 
-    def __call__(self, /, *args, **kwargs):
+    def __call__(self, /, *args: Any, **kwargs: Any) -> Any:
         cache = self.cache
         key = self.cache_key(*args, **kwargs)
 
@@ -30,7 +37,7 @@ class _BasicMixin:
             pass  # value too large
         return val
 
-    def cache_clear(self):
+    def cache_clear(self) -> None:
         self.cache.clear()
 
 
