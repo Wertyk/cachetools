@@ -330,7 +330,7 @@ class LFUCache(Cache):
         for link in sorted(links, key=lambda obj: obj.count):
             link.insert(root)
 
-    def popitem(self):
+    def popitem(self) -> tuple[Any, Any]:
         """Remove and return the `(key, value)` pair least frequently used."""
         root = self.__root
         curr = root.next
@@ -341,13 +341,13 @@ class LFUCache(Cache):
         del self[key]
         return (key, value)
 
-    def clear(self):
+    def clear(self) -> None:
         Cache.clear(self)
         root = self.__root
         root.prev = root.next = root
         self.__links.clear()
 
-    def __touch(self, key):
+    def __touch(self, key: Any) -> None:
         """Increment use count."""
         link = self.__links[key]
         curr = link.next
