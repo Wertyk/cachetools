@@ -73,18 +73,33 @@ class _WrapperBase:
         return self.__cond(self.__obj)
 
     @staticmethod
-    def __none(_):
+    def __none(_: Any) -> None:
         return None
 
 
 class _BasicWrapper(_WrapperBase, _BasicMixin):
-    def __init__(self, obj, descriptor, method, cache, key):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key)
         _BasicMixin.__init__(self, types.MethodType(method, obj))
 
 
 class _LockedWrapper(_WrapperBase, _LockedMixin):
-    def __init__(self, obj, descriptor, method, cache, key, lock):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        lock: Callable[[Any], ContextManager[Any]],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key, lock)
         _LockedMixin.__init__(self, types.MethodType(method, obj))
 
