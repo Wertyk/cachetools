@@ -64,19 +64,34 @@ class _WrapperBase:
 
 
 class _BasicWrapper(_WrapperBase, _BasicMixin):
-    def __init__(self, func, cache, key):
+    def __init__(
+        self, func: Callable[..., Any], cache: Any, key: Callable[..., Any]
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key)
         _BasicMixin.__init__(self, func)
 
 
 class _LockedWrapper(_WrapperBase, _LockedMixin):
-    def __init__(self, func, cache, key, lock):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        lock: ContextManager[Any],
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key, lock)
         _LockedMixin.__init__(self, func)
 
 
 class _ConditionWrapper(_WrapperBase, _ConditionMixin):
-    def __init__(self, func, cache, key, lock, cond):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        lock: ContextManager[Any],
+        cond: ContextManager[Any],
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key, lock, cond)
         _ConditionMixin.__init__(self, func)
 
