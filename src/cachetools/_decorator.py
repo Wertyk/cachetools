@@ -13,6 +13,7 @@ from __future__ import annotations
 __all__ = ()
 
 from collections.abc import Callable
+from collections.abc import Hashable, MutableMapping
 from typing import Any, TypeVar
 
 _R = TypeVar("_R")
@@ -71,14 +72,14 @@ class _LockedMixin:
 
 
 class _ConditionMixin:
-    def __init__(self, func):
+    def __init__(self, func: Callable[..., _R]) -> None:
         from threading import get_ident
 
         self.__func = func
         self.__get_ident = get_ident
-        self.__pending = {}  # maps keys to the calling thread
+        self.__pending: MutableMapping[Hashable, int] = {}  # maps keys to the calling thread
 
-    def __call__(self, /, *args, **kwargs):
+    def __call__(self, /, *args: Any, **kwargs: Any) -> Any:
         cache = self.cache
         key = self.cache_key(*args, **kwargs)
         lock = self.cache_lock
@@ -113,7 +114,7 @@ class _ConditionMixin:
                 del self.__pending[key]
                 cond.notify_all()
 
-    def cache_clear(self):
+    def cache_clear(self) -> None:
         with self.cache_lock:
             self.cache.clear()
 
