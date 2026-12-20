@@ -876,7 +876,7 @@ class TLRUCache(_TimedCache):
                 if item is not None and time < item.expires:
                     yield key
 
-    def __copy__(self):
+    def __copy__(self) -> TLRUCache:
         copy = super().__copy__()
         items = {}
         for item in self.__order:
@@ -889,11 +889,11 @@ class TLRUCache(_TimedCache):
         return copy
 
     @property
-    def ttu(self):
+    def ttu(self) -> collections.abc.Callable[[Any, Any, Any], Any]:
         """The time-to-use function used by the cache."""
         return self.__ttu
 
-    def expire(self, time=None):
+    def expire(self, time: Any = None):
         """Remove expired items from the cache and return an iterable of the
         expired `(key, value)` pairs.
 
