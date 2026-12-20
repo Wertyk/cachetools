@@ -108,12 +108,29 @@ class _LockedInfoWrapper(_WrapperBase, _LockedInfoMixin):
 
 
 class _ConditionInfoWrapper(_WrapperBase, _ConditionInfoMixin):
-    def __init__(self, obj, descriptor, method, cache, key, lock, cond, info):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        lock: Callable[[Any], ContextManager[Any]],
+        cond: Callable[[Any], ContextManager[Any]],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, obj, descriptor, method, cache, key, lock, cond)
         _ConditionInfoMixin.__init__(self, types.MethodType(method, obj), info)
 
 
-def _wrapper(method, cache, key, lock=None, cond=None, info=None):
+def _wrapper(
+    method: Callable[..., Any],
+    cache: Callable[[Any], MutableMapping[Any, Any]],
+    key: Any,
+    lock: Callable[[Any], ContextManager[Any]] | None = None,
+    cond: Callable[[Any], ContextManager[Any]] | None = None,
+    info: Callable[[Any, int, int], Any] | None = None,
+) -> Callable[..., Any]:
     if info is not None:
         if cond is not None and lock is not None:
             wrapper = lambda obj, descriptor: _ConditionInfoWrapper(
