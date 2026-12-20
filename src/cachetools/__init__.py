@@ -32,6 +32,7 @@ _KT = TypeVar("_KT")
 _T = TypeVar("_T")
 _C = TypeVar("_C", bound="Cache")
 _LFU = TypeVar("_LFU", bound="LFUCache")
+_RR = TypeVar("_RR", bound="RRCache")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -427,20 +428,29 @@ class LRUCache(Cache):
 class RRCache(Cache):
     """Random Replacement (RR) cache implementation."""
 
-    def __init__(self, maxsize, choice=random.choice, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        choice: collections.abc.Callable[
+            [collections.abc.Sequence[Any]], Any
+        ] = random.choice,
+        getsizeof: collections.abc.Callable[[_V], float] | None = None,
+    ) -> None:
         Cache.__init__(self, maxsize, getsizeof)
         self.__choice = choice
-        self.__index = {}
-        self.__keys = []
+        self.__index: dict[Any, int] = {}
+        self.__keys: list[Any] = []
 
-    def __copy__(self):
+    def __copy__(self: _RR) -> _RR:
         copy = super().__copy__()
         copy.__index = self.__index.copy()
         copy.__keys = self.__keys.copy()
         return copy
 
     @property
-    def choice(self):
+    def choice(
+        self,
+    ) -> collections.abc.Callable[[collections.abc.Sequence[Any]], Any]:
         """The `choice` function used by the cache."""
         return self.__choice
 
