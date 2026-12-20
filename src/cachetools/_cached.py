@@ -6,12 +6,16 @@ valid combinations of parameters lock, condition and info.
 
 """
 
+from __future__ import annotations
+
 # pyright: reportArgumentType=false, reportAttributeAccessIssue=false
 
 __all__ = ()
 
 import functools
 import types
+from collections.abc import Callable
+from typing import Any, ContextManager
 
 from ._decorator import (
     _BasicMixin,
@@ -26,7 +30,14 @@ from ._decorator import (
 class _WrapperBase:
     """Wrapper base class providing the public cache attributes."""
 
-    def __init__(self, func, cache, key, lock=None, cond=None):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        lock: ContextManager[Any] | None = None,
+        cond: ContextManager[Any] | None = None,
+    ) -> None:
         # Update first, so func.__dict__ cannot override wrapper state,
         # e.g. when stacking decorators.
         functools.update_wrapper(self, func)
@@ -39,7 +50,7 @@ class _WrapperBase:
     def __get__(self, obj, objtype=None):
         return self if obj is None else types.MethodType(self, obj)
 
-    def __copy__(self):
+    def __copy__(self) -> _WrapperBase:
         return self
 
     def __deepcopy__(self, memo):
