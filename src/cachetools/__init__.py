@@ -782,12 +782,12 @@ class TLRUCache(_TimedCache):
     class _Item:
         __slots__ = ("expires", "key", "removed")
 
-        def __init__(self, key=None, expires=None):
+        def __init__(self, key: Any = None, expires: Any = None) -> None:
             self.key = key
             self.expires = expires
             self.removed = False
 
-        def __lt__(self, other):
+        def __lt__(self, other: "TLRUCache._Item") -> bool:
             return self.expires < other.expires
 
     def __init__(
