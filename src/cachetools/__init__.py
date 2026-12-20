@@ -199,18 +199,26 @@ class Cache(collections.abc.MutableMapping):
 class FIFOCache(Cache):
     """First In First Out (FIFO) cache implementation."""
 
-    def __init__(self, maxsize, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        getsizeof: collections.abc.Callable[[_V], float] | None = None,
+    ) -> None:
         Cache.__init__(self, maxsize, getsizeof)
-        self.__order = collections.OrderedDict()
+        self.__order: collections.OrderedDict[Any, None] = collections.OrderedDict()
 
-    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+    def __setitem__(
+        self, key: _KT, value: _V, cache_setitem=Cache.__setitem__
+    ) -> None:
         cache_setitem(self, key, value)
         if key in self.__order:
             self.__order.move_to_end(key)
         else:
             self.__order[key] = None
 
-    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem__(
+        self, key: _KT, cache_delitem=Cache.__delitem__
+    ) -> None:
         cache_delitem(self, key)
         del self.__order[key]
 
