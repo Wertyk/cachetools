@@ -53,7 +53,7 @@ def typedkey(*args: Any, **kwargs: Any) -> tuple[Any, ...]:
     return key + tuple(map(type, args))
 
 
-def typedmethodkey(self, /, *args, **kwargs):
+def typedmethodkey(self: Any, /, *args: Any, **kwargs: Any) -> tuple[Any, ...]:
     """Return a typed cache key for use with cached methods."""
 
     if kwargs:
