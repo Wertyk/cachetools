@@ -726,7 +726,7 @@ class TTLCache(_TimedCache):
         """The time-to-live value of the cache's items."""
         return self.__ttl
 
-    def expire(self, time=None):
+    def expire(self, time: Any = None):
         """Remove expired items from the cache and return an iterable of the
         expired `(key, value)` pairs.
 
@@ -750,7 +750,7 @@ class TTLCache(_TimedCache):
             curr = next
         return expired
 
-    def popitem(self):
+    def popitem(self) -> tuple[_KT, _V]:
         """Remove and return the `(key, value)` pair least recently used that
         has not already expired.
 
@@ -766,7 +766,7 @@ class TTLCache(_TimedCache):
                 del self[key]
                 return (key, value)
 
-    def clear(self):
+    def clear(self) -> None:
         _TimedCache.clear(self)
         root = self.__root
         root.prev = root.next = root
