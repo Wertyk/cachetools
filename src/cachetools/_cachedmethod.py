@@ -6,12 +6,16 @@ valid combinations of parameters lock, condition and info.
 
 """
 
+from __future__ import annotations
+
 # pyright: reportArgumentType=false, reportAttributeAccessIssue=false
 
 __all__ = ()
 
 import functools
 import types
+from collections.abc import Callable, MutableMapping
+from typing import Any, ContextManager
 
 from ._decorator import (
     _BasicMixin,
@@ -27,7 +31,16 @@ from ._descriptor import _MethodDescriptor
 class _WrapperBase:
     """Wrapper base class providing the public cache attributes as properties."""
 
-    def __init__(self, obj, descriptor, method, cache, key, lock=None, cond=None):
+    def __init__(
+        self,
+        obj: Any,
+        descriptor: _MethodDescriptor,
+        method: Callable[..., Any],
+        cache: Callable[[Any], MutableMapping[Any, Any]],
+        key: Callable[..., Any],
+        lock: Callable[[Any], ContextManager[Any]] | None = None,
+        cond: Callable[[Any], ContextManager[Any]] | None = None,
+    ) -> None:
         functools.update_wrapper(self, method)
         self.__obj = obj
         self.__descriptor = descriptor
@@ -36,14 +49,14 @@ class _WrapperBase:
         self.__cond = cond if cond is not None else self.__none
         self.cache_key = functools.partial(key, obj)
 
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[Callable[..., Any], tuple[Any, ...]]:
         # Rebuild via the descriptor instead of pickling unpicklable
         # internals, e.g. __wrapped__, lock/cond closures.  Note that
         # this will also reset the hit and miss counts of *Info*
         # wrappers.
         return (self.__descriptor.__get__, (self.__obj,))
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         wrapped = self.__wrapped__
         return f"<cachedmethod {wrapped!r} of {object.__repr__(self.__obj)}>"
 
