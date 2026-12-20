@@ -31,6 +31,7 @@ _V = TypeVar("_V")
 _KT = TypeVar("_KT")
 _T = TypeVar("_T")
 _C = TypeVar("_C", bound="Cache")
+_LFU = TypeVar("_LFU", bound="LFUCache")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -298,14 +299,16 @@ class LFUCache(Cache):
         link.keys[key] = None
         self.__links[key] = link
 
-    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem__(
+        self, key: _KT, cache_delitem=Cache.__delitem__
+    ) -> None:
         cache_delitem(self, key)
         link = self.__links.pop(key)
         del link.keys[key]
         if not link.keys:
             link.unlink()
 
-    def __copy__(self):
+    def __copy__(self: _LFU) -> _LFU:
         copy = super().__copy__()
         copy.__root = root = LFUCache._Link(0)
         root.prev = root.next = root
@@ -319,7 +322,7 @@ class LFUCache(Cache):
             curr = curr.next
         return copy
 
-    def __setstate__(self, state):
+    def __setstate__(self, state: dict[str, Any]) -> None:
         self.__dict__.update(state)
         root = self.__root
         root.prev = root.next = root
