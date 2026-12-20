@@ -148,7 +148,7 @@ class _InfoMixin:
         self.cache.clear()
         self.__hits = self.__misses = 0
 
-    def cache_info(self):
+    def cache_info(self: _InfoMixin) -> Any:
         return self.__info(self.cache, self.__hits, self.__misses)
 
 
