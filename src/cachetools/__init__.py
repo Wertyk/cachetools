@@ -24,6 +24,7 @@ import heapq
 import random
 import time
 from typing import Any, TypeVar
+from typing import ContextManager as _ContextManager
 
 from . import keys
 
@@ -34,6 +35,7 @@ _C = TypeVar("_C", bound="Cache")
 _LFU = TypeVar("_LFU", bound="LFUCache")
 _RR = TypeVar("_RR", bound="RRCache")
 _TTC = TypeVar("_TTC", bound="TTLCache")
+_F = TypeVar("_F", bound=collections.abc.Callable[..., Any])
 
 
 class Cache(collections.abc.MutableMapping):
@@ -955,14 +957,25 @@ class CacheInfo(collections.namedtuple("CacheInfo", "hits misses maxsize currsiz
     __slots__ = ()
 
     @classmethod
-    def _make_info(cls, cache, hits, misses):
+    def _make_info(
+        cls: type[CacheInfo],
+        cache: collections.abc.Sized,
+        hits: int,
+        misses: int,
+    ) -> CacheInfo:
         if isinstance(cache, Cache):
             return cls(hits, misses, cache.maxsize, cache.currsize)
         else:
             return cls(hits, misses, None, len(cache))
 
 
-def cached(cache, key=keys.hashkey, lock=None, condition=None, info=False):
+def cached(
+    cache: Any,
+    key: collections.abc.Callable[..., collections.abc.Hashable] = keys.hashkey,
+    lock: _ContextManager[Any] | None = None,
+    condition: _ContextManager[Any] | None = None,
+    info: bool = False,
+) -> collections.abc.Callable[[_F], _F]:
     """Decorator to wrap a function with a memoizing callable that saves
     results in a cache.
 
@@ -979,7 +992,13 @@ def cached(cache, key=keys.hashkey, lock=None, condition=None, info=False):
     return decorator
 
 
-def cachedmethod(cache, key=keys.methodkey, lock=None, condition=None, info=False):
+def cachedmethod(
+    cache: collections.abc.Callable[[Any], collections.abc.MutableMapping[Any, Any]] | None,
+    key: collections.abc.Callable[..., collections.abc.Hashable] | None = keys.methodkey,
+    lock: collections.abc.Callable[[Any], _ContextManager[Any]] | None = None,
+    condition: collections.abc.Callable[[Any], _ContextManager[Any]] | None = None,
+    info: bool = False,
+) -> collections.abc.Callable[[_F], _F]:
     """Decorator to wrap a method with a memoizing callable that saves
     results in a cache.
 
