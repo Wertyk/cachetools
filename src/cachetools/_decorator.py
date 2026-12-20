@@ -42,10 +42,10 @@ class _BasicMixin:
 
 
 class _LockedMixin:
-    def __init__(self, func):
+    def __init__(self, func: Callable[..., _R]) -> None:
         self.__func = func
 
-    def __call__(self, /, *args, **kwargs):
+    def __call__(self, /, *args: Any, **kwargs: Any) -> Any:
         cache = self.cache
         key = self.cache_key(*args, **kwargs)
         lock = self.cache_lock
@@ -65,7 +65,7 @@ class _LockedMixin:
             except ValueError:
                 return val  # value too large
 
-    def cache_clear(self):
+    def cache_clear(self) -> None:
         with self.cache_lock:
             self.cache.clear()
 
