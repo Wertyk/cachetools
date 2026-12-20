@@ -97,19 +97,40 @@ class _ConditionWrapper(_WrapperBase, _ConditionMixin):
 
 
 class _InfoWrapper(_WrapperBase, _InfoMixin):
-    def __init__(self, func, cache, key, info):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key)
         _InfoMixin.__init__(self, func, info)
 
 
 class _LockedInfoWrapper(_WrapperBase, _LockedInfoMixin):
-    def __init__(self, func, cache, key, lock, info):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        lock: ContextManager[Any],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key, lock)
         _LockedInfoMixin.__init__(self, func, info)
 
 
 class _ConditionInfoWrapper(_WrapperBase, _ConditionInfoMixin):
-    def __init__(self, func, cache, key, lock, cond, info):
+    def __init__(
+        self,
+        func: Callable[..., Any],
+        cache: Any,
+        key: Callable[..., Any],
+        lock: ContextManager[Any],
+        cond: ContextManager[Any],
+        info: Callable[[Any, int, int], Any],
+    ) -> None:
         _WrapperBase.__init__(self, func, cache, key, lock, cond)
         _ConditionInfoMixin.__init__(self, func, info)
 
