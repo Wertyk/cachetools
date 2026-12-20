@@ -120,12 +120,14 @@ class _ConditionMixin:
 
 
 class _InfoMixin:
-    def __init__(self, func, info):
+    def __init__(
+        self, func: Callable[..., _R], info: Callable[[Any, int, int], Any]
+    ) -> None:
         self.__func = func
         self.__info = info
         self.__hits = self.__misses = 0
 
-    def __call__(self, /, *args, **kwargs):
+    def __call__(self, /, *args: Any, **kwargs: Any) -> Any:
         cache = self.cache
         key = self.cache_key(*args, **kwargs)
 
@@ -142,7 +144,7 @@ class _InfoMixin:
             pass  # value too large
         return val
 
-    def cache_clear(self):
+    def cache_clear(self) -> None:
         self.cache.clear()
         self.__hits = self.__misses = 0
 
