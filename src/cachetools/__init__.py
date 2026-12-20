@@ -250,14 +250,14 @@ class LFUCache(Cache):
     class _Link:
         __slots__ = ("count", "keys", "next", "prev")
 
-        def __init__(self, count):
+        def __init__(self, count: int) -> None:
             self.count = count
-            self.keys = collections.OrderedDict()
+            self.keys: collections.OrderedDict[Any, None] = collections.OrderedDict()
 
-        def __reduce__(self):
+        def __reduce__(self) -> tuple[type[LFUCache._Link], tuple[int], tuple[None, dict[str, collections.OrderedDict[Any, None]]]]:
             return LFUCache._Link, (self.count,), (None, {"keys": self.keys})
 
-        def insert(self, next):
+        def insert(self, next) -> None:
             self.next = next
             self.prev = prev = next.prev
             prev.next = next.prev = self
