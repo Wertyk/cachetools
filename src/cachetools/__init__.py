@@ -491,17 +491,17 @@ class _TimedCache(Cache):
     """Base class for time-aware cache implementations."""
 
     class _Timer:
-        def __init__(self, timer):
+        def __init__(self, timer: collections.abc.Callable[[], Any]) -> None:
             self.__timer = timer
             self.__nesting = 0
 
-        def __call__(self):
+        def __call__(self) -> Any:
             if self.__nesting == 0:
                 return self.__timer()
             else:
                 return self.__time
 
-        def __enter__(self):
+        def __enter__(self) -> Any:
             if self.__nesting == 0:
                 self.__time = time = self.__timer()
             else:
