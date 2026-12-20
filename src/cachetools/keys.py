@@ -1,5 +1,9 @@
 """Key functions for memoizing decorators."""
 
+from __future__ import annotations
+
+from typing import Any
+
 __all__ = ("hashkey", "methodkey", "typedkey", "typedmethodkey")
 
 
@@ -19,7 +23,7 @@ class _HashedTuple(tuple):
 _kwmark = (_HashedTuple,)
 
 
-def hashkey(*args, **kwargs):
+def hashkey(*args: Any, **kwargs: Any) -> tuple[Any, ...]:
     """Return a cache key for the specified hashable arguments."""
 
     if kwargs:
@@ -28,7 +32,7 @@ def hashkey(*args, **kwargs):
         return args
 
 
-def methodkey(self, /, *args, **kwargs):
+def methodkey(self: Any, /, *args: Any, **kwargs: Any) -> tuple[Any, ...]:
     """Return a cache key for use with cached methods."""
 
     if kwargs:
@@ -37,7 +41,7 @@ def methodkey(self, /, *args, **kwargs):
         return args
 
 
-def typedkey(*args, **kwargs):
+def typedkey(*args: Any, **kwargs: Any) -> tuple[Any, ...]:
     """Return a typed cache key for the specified hashable arguments."""
 
     if kwargs:
