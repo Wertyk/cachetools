@@ -828,7 +828,12 @@ class TLRUCache(_TimedCache):
         else:
             return self.__missing__(key)
 
-    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+    def __setitem__(
+        self,
+        key: _KT,
+        value: _V,
+        cache_setitem: collections.abc.Callable[..., None] = Cache.__setitem__,
+    ) -> None:
         with self.timer as time:
             self.expire(time)
             expires = self.__ttu(key, value, time)
@@ -847,7 +852,11 @@ class TLRUCache(_TimedCache):
         items[key] = item = TLRUCache._Item(key, expires)
         heapq.heappush(self.__order, item)
 
-    def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem__(
+        self,
+        key: _KT,
+        cache_delitem: collections.abc.Callable[..., None] = Cache.__delitem__,
+    ) -> None:
         with self.timer as time:
             # no self.expire() for performance reasons, e.g. when evicting [#67]
             cache_delitem(self, key)
@@ -856,7 +865,7 @@ class TLRUCache(_TimedCache):
         if not (time < item.expires):
             raise KeyError(key)
 
-    def __iter__(self):
+    def __iter__(self) -> collections.abc.Iterator[_KT]:
         # Iterate over a snapshot of keys, in insertion order.  Inserting or
         # deleting items while iterating does not raise RuntimeError as for
         # dict, since items may also expire meanwhile.
