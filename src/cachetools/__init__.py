@@ -1,5 +1,7 @@
 """Extensible memoizing collections and decorators."""
 
+from __future__ import annotations
+
 __all__ = (
     "Cache",
     "CacheInfo",
@@ -21,8 +23,11 @@ import functools
 import heapq
 import random
 import time
+from typing import Any, TypeVar
 
 from . import keys
+
+_V = TypeVar("_V")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -30,20 +35,24 @@ class Cache(collections.abc.MutableMapping):
 
     __marker = object()
 
-    __size = None
+    __size: dict[Any, float] | None = None
 
-    def __init__(self, maxsize, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        getsizeof: collections.abc.Callable[[_V], float] | None = None,
+    ) -> None:
         if maxsize < 0:
             raise ValueError("maxsize must be non-negative")
         if getsizeof is not None:
             self.getsizeof = getsizeof
         if self.getsizeof is not Cache.getsizeof:
             self.__size = {}
-        self.__data = {}
-        self.__currsize = 0
-        self.__maxsize = maxsize
+        self.__data: dict[Any, Any] = {}
+        self.__currsize: float = 0
+        self.__maxsize: float = maxsize
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "%s(%s, maxsize=%r, currsize=%r)" % (
             type(self).__name__,
             repr(self.__data),
@@ -51,7 +60,7 @@ class Cache(collections.abc.MutableMapping):
             self.__currsize,
         )
 
-    def __getitem__(self, key):
+    def __getitem__(self, key: Any) -> Any:
         try:
             return self.__data[key]
         except KeyError:
