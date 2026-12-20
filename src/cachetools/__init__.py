@@ -790,13 +790,21 @@ class TLRUCache(_TimedCache):
         def __lt__(self, other):
             return self.expires < other.expires
 
-    def __init__(self, maxsize, ttu, timer=time.monotonic, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        ttu: collections.abc.Callable[[Any, Any, Any], Any],
+        timer: collections.abc.Callable[[], Any] = time.monotonic,
+        getsizeof: collections.abc.Callable[[Any], float] | None = None,
+    ) -> None:
         _TimedCache.__init__(self, maxsize, timer, getsizeof)
-        self.__items = collections.OrderedDict()
-        self.__order = []
+        self.__items: collections.OrderedDict[
+            collections.abc.Hashable, TLRUCache._Item
+        ] = collections.OrderedDict()
+        self.__order: list[TLRUCache._Item] = []
         self.__ttu = ttu
 
-    def __contains__(self, key):
+    def __contains__(self, key: collections.abc.Hashable) -> bool:
         try:
             item = self.__items[key]  # no reordering
         except KeyError:
@@ -804,7 +812,11 @@ class TLRUCache(_TimedCache):
         else:
             return self.timer() < item.expires
 
-    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+    def __getitem__(
+        self,
+        key: collections.abc.Hashable,
+        cache_getitem: collections.abc.Callable[..., Any] = Cache.__getitem__,
+    ) -> Any:
         items = self.__items
         try:
             item = items[key]
