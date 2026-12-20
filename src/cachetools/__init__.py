@@ -33,6 +33,7 @@ _T = TypeVar("_T")
 _C = TypeVar("_C", bound="Cache")
 _LFU = TypeVar("_LFU", bound="LFUCache")
 _RR = TypeVar("_RR", bound="RRCache")
+_TTC = TypeVar("_TTC", bound="TTLCache")
 
 
 class Cache(collections.abc.MutableMapping):
@@ -689,7 +690,7 @@ class TTLCache(_TimedCache):
                 if link is not None and time < link.expires:
                     yield key
 
-    def __copy__(self):
+    def __copy__(self: _TTC) -> _TTC:
         copy = super().__copy__()
         copy.__root = root = TTLCache._Link()
         links = {}
@@ -708,7 +709,7 @@ class TTLCache(_TimedCache):
         )
         return copy
 
-    def __setstate__(self, state):
+    def __setstate__(self, state: dict[str, Any]) -> None:
         self.__dict__.update(state)
         root = self.__root
         prev = root
@@ -721,7 +722,7 @@ class TTLCache(_TimedCache):
         self.expire(self.timer())
 
     @property
-    def ttl(self):
+    def ttl(self) -> Any:
         """The time-to-live value of the cache's items."""
         return self.__ttl
 
