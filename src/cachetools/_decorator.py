@@ -153,12 +153,14 @@ class _InfoMixin:
 
 
 class _LockedInfoMixin:
-    def __init__(self, func, info):
+    def __init__(
+        self, func: Callable[..., _R], info: Callable[[Any, int, int], Any]
+    ) -> None:
         self.__func = func
         self.__info = info
         self.__hits = self.__misses = 0
 
-    def __call__(self, /, *args, **kwargs):
+    def __call__(self, /, *args: Any, **kwargs: Any) -> Any:
         cache = self.cache
         key = self.cache_key(*args, **kwargs)
         lock = self.cache_lock
@@ -180,7 +182,7 @@ class _LockedInfoMixin:
             except ValueError:
                 return val  # value too large
 
-    def cache_clear(self):
+    def cache_clear(self) -> None:
         with self.cache_lock:
             self.cache.clear()
             self.__hits = self.__misses = 0
