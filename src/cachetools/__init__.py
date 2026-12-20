@@ -557,15 +557,15 @@ class _TimedCache(Cache):
         """The timer function used by the cache."""
         return self.__timer
 
-    def get(self, *args, **kwargs):
+    def get(self, *args: Any, **kwargs: Any) -> _V | _T | None:
         with self.__timer:
             return Cache.get(self, *args, **kwargs)
 
-    def pop(self, *args, **kwargs):
+    def pop(self, *args: Any, **kwargs: Any) -> _V | _T | object:
         with self.__timer:
             return Cache.pop(self, *args, **kwargs)
 
-    def setdefault(self, *args, **kwargs):
+    def setdefault(self, *args: Any, **kwargs: Any) -> _V | _T | None:
         with self.__timer:
             return Cache.setdefault(self, *args, **kwargs)
 
