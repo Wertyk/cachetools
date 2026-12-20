@@ -86,7 +86,7 @@ def lru_cache(maxsize: int | None | Callable[..., Any] = 128, typed: bool = Fals
         return _cache(LRUCache(maxsize), maxsize, typed)
 
 
-def rr_cache(maxsize=128, choice=random.choice, typed=False):
+def rr_cache(maxsize: int | None | Callable[..., Any] = 128, choice: Callable[..., Any] = random.choice, typed: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]] | Callable[..., Any]:
     """Decorator to wrap a function with a memoizing callable that saves
     up to `maxsize` results based on a Random Replacement (RR)
     algorithm.
@@ -100,7 +100,7 @@ def rr_cache(maxsize=128, choice=random.choice, typed=False):
         return _cache(RRCache(maxsize, choice), maxsize, typed)
 
 
-def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+def ttl_cache(maxsize: int | None | Callable[..., Any] = 128, ttl: Any = 600, timer: Callable[[], Any] = time.monotonic, typed: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]] | Callable[..., Any]:
     """Decorator to wrap a function with a memoizing callable that saves
     up to `maxsize` results based on a Least Recently Used (LRU)
     algorithm with a per-item time-to-live (TTL) value.
