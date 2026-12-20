@@ -44,7 +44,7 @@ def _cache(
     return decorator
 
 
-def fifo_cache(maxsize=128, typed=False):
+def fifo_cache(maxsize: int | None | Callable[..., Any] = 128, typed: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]] | Callable[..., Any]:
     """Decorator to wrap a function with a memoizing callable that saves
     up to `maxsize` results based on a First In First Out (FIFO)
     algorithm.
@@ -58,7 +58,7 @@ def fifo_cache(maxsize=128, typed=False):
         return _cache(FIFOCache(maxsize), maxsize, typed)
 
 
-def lfu_cache(maxsize=128, typed=False):
+def lfu_cache(maxsize: int | None | Callable[..., Any] = 128, typed: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]] | Callable[..., Any]:
     """Decorator to wrap a function with a memoizing callable that saves
     up to `maxsize` results based on a Least Frequently Used (LFU)
     algorithm.
@@ -72,7 +72,7 @@ def lfu_cache(maxsize=128, typed=False):
         return _cache(LFUCache(maxsize), maxsize, typed)
 
 
-def lru_cache(maxsize=128, typed=False):
+def lru_cache(maxsize: int | None | Callable[..., Any] = 128, typed: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]] | Callable[..., Any]:
     """Decorator to wrap a function with a memoizing callable that saves
     up to `maxsize` results based on a Least Recently Used (LRU)
     algorithm.
