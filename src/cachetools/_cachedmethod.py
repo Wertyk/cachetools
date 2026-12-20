@@ -61,15 +61,15 @@ class _WrapperBase:
         return f"<cachedmethod {wrapped!r} of {object.__repr__(self.__obj)}>"
 
     @property
-    def cache(self):
+    def cache(self) -> MutableMapping[Any, Any] | None:
         return self.__cache(self.__obj)
 
     @property
-    def cache_lock(self):
+    def cache_lock(self) -> ContextManager[Any] | None:
         return self.__lock(self.__obj)
 
     @property
-    def cache_condition(self):
+    def cache_condition(self) -> ContextManager[Any] | None:
         return self.__cond(self.__obj)
 
     @staticmethod
