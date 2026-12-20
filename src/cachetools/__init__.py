@@ -569,13 +569,13 @@ class _TimedCache(Cache):
         with self.__timer:
             return Cache.setdefault(self, *args, **kwargs)
 
-    def clear(self):
+    def clear(self) -> None:
         # Subclasses must override this to also reset their own
         # time-tracking structures.  We do not call expire() here,
         # since clear() should be O(1) regardless of cache contents.
         Cache.clear(self)
 
-    def expire(self, time=None):  # pragma: no cover
+    def expire(self, time=None) -> None:  # pragma: no cover
         raise NotImplementedError
 
 
