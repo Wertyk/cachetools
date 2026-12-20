@@ -919,7 +919,7 @@ class TLRUCache(_TimedCache):
                 del items[item.key]
         return expired
 
-    def popitem(self):
+    def popitem(self) -> tuple[Any, Any]:
         """Remove and return the `(key, value)` pair least recently used that
         has not already expired.
 
@@ -935,12 +935,12 @@ class TLRUCache(_TimedCache):
                 del self[key]
                 return (key, value)
 
-    def clear(self):
+    def clear(self) -> None:
         _TimedCache.clear(self)
         self.__items.clear()
         del self.__order[:]
 
-    def __delitem(self, key, cache_delitem=Cache.__delitem__):
+    def __delitem(self, key: Any, cache_delitem=Cache.__delitem__) -> None:
         try:
             self.__items.pop(key).removed = True
         except KeyError:
