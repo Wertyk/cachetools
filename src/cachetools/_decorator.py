@@ -248,6 +248,6 @@ class _ConditionInfoMixin:
             self.cache.clear()
             self.__hits = self.__misses = 0
 
-    def cache_info(self):
+    def cache_info(self: _ConditionInfoMixin) -> Any:
         with self.cache_lock:
             return self.__info(self.cache, self.__hits, self.__misses)
