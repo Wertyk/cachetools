@@ -263,7 +263,7 @@ class LFUCache(Cache):
             self.prev = prev = next.prev
             prev.next = next.prev = self
 
-        def unlink(self):
+        def unlink(self) -> None:
             next = self.next
             prev = self.prev
             prev.next = next
