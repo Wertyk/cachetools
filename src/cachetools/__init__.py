@@ -598,14 +598,22 @@ class TTLCache(_TimedCache):
             prev.next = next
             next.prev = prev
 
-    def __init__(self, maxsize, ttl, timer=time.monotonic, getsizeof=None):
+    def __init__(
+        self,
+        maxsize: float,
+        ttl: Any,
+        timer: collections.abc.Callable[[], Any] = time.monotonic,
+        getsizeof: collections.abc.Callable[[_V], float] | None = None,
+    ) -> None:
         _TimedCache.__init__(self, maxsize, timer, getsizeof)
         self.__root = root = TTLCache._Link()
         root.prev = root.next = root
-        self.__links = collections.OrderedDict()
+        self.__links: collections.OrderedDict[Any, TTLCache._Link] = (
+            collections.OrderedDict()
+        )
         self.__ttl = ttl
 
-    def __contains__(self, key):
+    def __contains__(self, key: _KT) -> bool:
         try:
             link = self.__links[key]  # no reordering
         except KeyError:
@@ -613,7 +621,11 @@ class TTLCache(_TimedCache):
         else:
             return self.timer() < link.expires
 
-    def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+    def __getitem__(
+        self,
+        key: _KT,
+        cache_getitem: collections.abc.Callable[..., _V] = Cache.__getitem__,
+    ) -> _V:
         links = self.__links
         try:
             link = links[key]
